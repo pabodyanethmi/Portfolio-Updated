@@ -1,0 +1,44 @@
+/* Gallery Section */
+#gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Gallery Grid */
+.gallery-container {
+  width: 100%;
+  max-width: 1000px;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* row ekkta images 3 */
+  gap: 20px;
+}
+
+/* Gallery Item */
+.gallery-item {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #d4d4d4;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Image */
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Hover Effect */
+.gallery-item:hover {
+  box-shadow: 0 0 15px #cad3d5;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1); /* zoom effect */
+}

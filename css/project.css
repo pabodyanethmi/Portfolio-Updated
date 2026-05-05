@@ -1,0 +1,32 @@
+.image-gallery {
+  display: flex;
+  justify-content: center; 
+  gap: 50px;              
+  padding: 40px;
+  background-color: #fff;
+}
+
+.frame {
+  background-color: #cfd8dc; 
+  border: 2px solid #000;    
+  padding: 12px;             
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.1); 
+}
+
+.frame img {
+  width: 350px;             
+  height: 300px;             
+  object-fit: cover;         
+  border: 1px solid #999;    
+  display: block;
+}
+
+@media (max-width: 800px) {
+  .image-gallery {
+    flex-direction: column;
+    align-items: center;
+  }
+}

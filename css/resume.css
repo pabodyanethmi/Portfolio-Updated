@@ -1,0 +1,130 @@
+/* ===== RESUME SECTION ===== */
+#resume {
+  padding: 80px 0;
+  background: #efefef;
+}
+
+.timeline {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* center vertical line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 90%;
+  background: #999;
+  transform: translateX(-50%);
+}
+
+/* ===== TIMELINE ITEMS ===== */
+.timeline-item {
+  position: relative;
+  width: 45%;
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* LEFT SIDE */
+.timeline-item.left {
+  left: 0;
+  text-align: right;
+  align-items: flex-end;
+}
+
+/* RIGHT SIDE */
+.timeline-item.right {
+  left: 55%;
+  text-align: left;
+  align-items: flex-start;
+}
+
+/* purple dots */
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #6a0dad;
+  border-radius: 50%;
+  top: 20px;
+}
+
+/* dot position */
+.timeline-item.left::after {
+  right: -7px; /* half of dot width */
+}
+
+.timeline-item.right::after {
+  left: -7px;
+}
+
+/* logos */
+.logo {
+  width: 80px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+/* center logos on dot */
+.timeline-item.left .logo {
+  right: 10%;
+  transform: translateX(50%);
+}
+
+.timeline-item.right .logo {
+  left: 10%;
+  transform: translateX(-50%);
+}
+
+.logo.small {
+  width: 90px;
+}
+
+/* headings and text */
+.timeline-item h3 {
+  margin: 5px 0;
+  font-weight: 600;
+}
+
+.timeline-item p {
+  font-size: 14px;
+  color: #444;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 768px) {
+  .timeline-item,
+  .timeline-item.left,
+  .timeline-item.right {
+    width: 100%;
+    left: 0 !important;
+    text-align: left;
+    align-items: flex-start;
+    padding-left: 40px;
+    padding-right: 20px;
+  }
+
+  .timeline-item.left .logo,
+  .timeline-item.right .logo {
+    left: 0;
+    right: 0;
+    transform: none;
+  }
+
+  .timeline::before {
+    left: 20px;
+  }
+
+  .timeline-item::after {
+    left: 20px;
+  }
+}
