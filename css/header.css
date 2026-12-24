@@ -1,161 +1,146 @@
 * {
   font-family: "Oswald", sans-serif;
 }
+
 body {
   overflow-x: hidden;
 }
+
 ::-webkit-scrollbar {
-  width: 8px; /* Width of the scrollbar */
-  background-color: transparent; /* Background of the scrollbar */
+  width: 8px;
+  background-color: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #bdbdbd; /* Color of the scrollbar thumb */
-  border-radius: 2px; /* Rounded edges */
+  background-color: #bdbdbd;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #8d8d8d; /* Color when hovering over the thumb */
+  background-color: #8d8d8d;
 }
 
 ::-webkit-scrollbar-track {
-  background: #eeeeee; /* Background of the track */
+  background: #eeeeee;
 }
 
 a {
   text-decoration: none;
 }
-.logo {
-  font-family: "Oswald", sans-serif;
-  font-weight: 600;
-  display: flex;
-  text-decoration: none;
-  color: #222222;
-  font-size: 1.5rem;
-  & p {
-    margin: auto 0 0 3px;
-  }
-}
+
 header {
+  position: fixed;
+  top: 0;
+  left: 0;
   z-index: 3;
-  background-color: transparent;
+  box-sizing: border-box;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  align-items: center;
-  width: 100vw;
-  height: 60px;
-  position: fixed;
+  width: 100%;
+  height: 70px;
+  padding: 0 30px 0 40px;
+  background-color: transparent;
   transition: background-color 0.3s ease;
 }
+
 header.scrolled {
   background-color: #eeeeee;
-  color: black;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-header img {
-  margin: auto 0 0 40px;
-  width: 35px;
-  transition: opacity 0.3s ease;
-}
-
-header img:hover {
-  opacity: 0.7;
-}
-
-nav ul {
-  font-family: "Oswald", sans-serif;
-  font-size: 1rem;
-  gap: 30px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  & a:hover {
-    border-bottom: 2px solid #222222;
-  }
-}
 header a {
   color: #2e2e2e;
 }
+
 header a:hover {
   color: #000;
 }
 
-/* #call-btn {
-  margin-right: 40px;
-  font-family: "roboto", sans-serif;
-  font-size: 0.9rem;
-  padding: 10px;
-  border: none;
-  background-color: transparent;
-  border-radius: 5px;
-  cursor: pointer;
-  & a {
-    text-decoration: underline;
-  }
-  transition: all 0.3s ease;
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #222222;
 }
-#call-btn i {
-  font-size: 0.9rem;
-  margin-left: 8px;
+
+.logo p {
+  margin: 0;
 }
-#call-btn:hover {
-  background-color: #dbdbdb;
-} */
 
+header img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+}
 
+header img:hover {
+  opacity: 0.8;
+}
 
+/* Navigation */
+nav ul {
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+
+nav ul a {
+  border-bottom: 2px solid transparent;
+}
+
+nav ul a:hover {
+  border-bottom-color: #6e026f;
+}
+
+/* Call button */
 #call-btn {
-  margin-right: 30px;
-  border-radius: 0.3em;
-  border: 2px solid #6E026F;
-  width: 8em;
-  height: 2em;
   position: relative;
-  overflow: hidden;
-  background-color: transparent;
-  text-align: center;
-  text-transform: uppercase;
-  font-size: 0.9rem;
-  transition: 0.3s;
   z-index: 1;
-  font-family: "Oswald", sans-serif;
-  color: #6E026F;
+  overflow: hidden;
+  width: 8em;
+  height: 2.2em;
+  border: 2px solid #6e026f;
+  border-radius: 0.3em;
+  background-color: transparent;
+  color: #6e026f;
+  font-size: 0.9rem;
+  text-transform: uppercase;
   cursor: pointer;
-}
-
-#call-btn::after {
-  content: "";
-  transition: 0.5s;
-  transform-origin: center;
+  transition: color 0.3s;
 }
 
 #call-btn::before {
   content: "";
-  width: 0;
-  height: 300%;
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%) rotate(45deg);
-  background: #6E026F;
-  transition: 0.5s ease;
-  display: block;
   z-index: -1;
+  width: 0;
+  height: 300%;
+  background: #6e026f;
+  transform: translate(-50%, -50%) rotate(45deg);
+  transition: width 0.5s ease;
 }
 
-#call-btn:hover::before,
-#call-btn:hover::after {
+#call-btn:hover::before {
   width: 105%;
 }
 
-#call-btn:hover {
-  color: #111;
+#call-btn:hover,
+#call-btn:hover a {
+  color: #ffffff;
 }
 
 #call-btn i {
-  font-size: 1rem;
   margin-left: 8px;
-}     
+  font-size: 1rem;
+}
